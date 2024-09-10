@@ -1,0 +1,21 @@
+
+EmailAddress = first.last@companyname.com
+
+Split email name from domain
+split(outputs('EmailAddress'),'@')[0]
+
+Split email prefix at period and grab before period(first name)
+split(outputs('Build_UPN'),'.')[0]
+
+grab first character of prefix
+substring(outputs('Compose'),0,1)
+Grab first character of string
+substring(outputs('EmailAddress'),0,1)
+
+Join first character with last name (after period)
+concat(outputs('Compose_1'),split(outputs('Build_UPN'),'.')[1])
+
+concat(substring(outputs('EmailAddress'),0,1),split(split(outputs('EmailAddress'),'@')[0],'.')[1]
+
+concat(substring(Triggerbody()['Employee Email'],0,1),split(split(Triggerbody()['Employee Email'],'@')[0],'.')[1]
+Triggerbody()['Employee Email']
